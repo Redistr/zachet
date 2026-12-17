@@ -3,14 +3,14 @@
     const url = new URL(request.url);
 
     if (url.pathname === "/api/pages") {
+      if (!env.DB) {
+        return Response.json({ error: "DB binding is missing" }, { status: 500 });
+      }
+
       if (request.method === "GET") {
         const id = url.searchParams.get("id");
         if (!id) {
-          return new Response("Missing id", { status: 400 });
-        }
-
-        if (!env.DB) {
-          return Response.json({ error: "DB binding is not configured" }, { status: 500 });
+          return Response.json({ error: "Missing id" }, { status: 400 });
         }
 
         const row = await env.DB.prepare("SELECT * FROM pages WHERE id = ?")
@@ -18,7 +18,7 @@
           .first();
 
         if (!row) {
-          return new Response("Not found", { status: 404 });
+          return Response.json({ error: "Not found" }, { status: 404 });
         }
 
         return Response.json(row);
@@ -30,13 +30,10 @@
           return new Response("Unauthorized", { status: 401 });
         }
 
-        if (!env.DB) {
-          return Response.json({ error: "DB binding is not configured" }, { status: 500 });
-        }
-
-        const { id, title, subtitle, content, image_url } = await request.json();
+        const body = await request.json();
+        const { id, title, subtitle, content, image_url } = body || {};
         if (!id || !title) {
-          return new Response("Invalid data", { status: 400 });
+          return Response.json({ error: "Invalid data" }, { status: 400 });
         }
 
         await env.DB.prepare(`
