@@ -8,6 +8,28 @@ const imageUrlInput = document.getElementById('imageUrl');
 const currentImageText = document.getElementById('currentImageText');
 const statusMsg = document.getElementById('statusMsg');
 
+function fileToCompressedDataUrl(file, maxWidth = 1200, quality = 0.82) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => {
+      const img = new Image();
+      img.onload = () => {
+        const scale = img.width > maxWidth ? maxWidth / img.width : 1;
+        const canvas = document.createElement('canvas');
+        canvas.width = Math.round(img.width * scale);
+        canvas.height = Math.round(img.height * scale);
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+        resolve(canvas.toDataURL('image/jpeg', quality));
+      };
+      img.onerror = reject;
+      img.src = reader.result;
+    };
+    reader.onerror = reject;
+    reader.readAsDataURL(file);
+  });
+}
+
 async function loadPageData() {
   const id = pageSelect.value;
   statusMsg.textContent = 'Загрузка...';
@@ -18,7 +40,7 @@ async function loadPageData() {
   subtitleInput.value = data.subtitle || '';
   contentInput.value = data.content || '';
   imageUrlInput.value = data.image_url || '';
-  currentImageText.textContent = data.image_url ? `Текущее фото: ${data.image_url}` : 'Фото не загружено';
+  currentImageText.textContent = data.image_url ? 'Фото загружено в базу' : 'Фото не загружено';
   statusMsg.textContent = '';
 }
 
@@ -37,21 +59,13 @@ document.getElementById('editForm').addEventListener('submit', async e => {
   let finalImageUrl = imageUrlInput.value;
 
   if (imageFileInput.files.length > 0) {
-    const formData = new FormData();
-    formData.append('file', imageFileInput.files[0]);
-
-    const uploadRes = await fetch('/api/upload', {
-      method: 'POST',
-      headers: { 'Authorization': `Bearer ${key}` },
-      body: formData
-    });
-
-    if (!uploadRes.ok) {
-      statusMsg.textContent = 'Ошибка загрузки фото (проверьте пароль)';
+    try {
+      finalImageUrl = await fileToCompressedDataUrl(imageFileInput.files[0]);
+    } catch (err) {
+      statusMsg.textContent = '❌ Не удалось обработать изображение';
+      console.error(err);
       return;
     }
-    const uploadData = await uploadRes.json();
-    finalImageUrl = uploadData.url;
   }
 
   const saveRes = await fetch('/api/pages', {
