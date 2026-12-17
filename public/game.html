@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Неоновая Змейка</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header>
+    <nav>
+      <div class="nav-links">
+        <a href="/index.html">Главная</a>
+        <a href="/hobby-1.html">Увлечение 1</a>
+        <a href="/hobby-2.html">Увлечение 2</a>
+        <a href="/hobby-3.html">Увлечение 3</a>
+        <a href="/hobby-4.html">Увлечение 4</a>
+        <a href="/work-1.html">Работа 1</a>
+        <a href="/work-2.html">Работа 2</a>
+        <a href="/game.html" class="active">🎮 Змейка</a>
+      </div>
+      <a href="/admin.html">⚙ Админка</a>
+    </nav>
+  </header>
+
+  <main class="game-container">
+    <h1>Неоновая Змейка</h1>
+    <div class="score-board">Счёт: <span id="score">0</span> | Рекорд: <span id="high-score">0</span></div>
+    <canvas id="gameCanvas" width="400" height="400"></canvas>
+    <p class="subtitle">Управление: стрелки на клавиатуре или WASD</p>
+    <button id="restartBtn">Начать заново</button>
+  </main>
+
+  <footer>© 2026 Сайт-визитка</footer>
+  <script src="/js/snake.js"></script>
+</body>
+</html>

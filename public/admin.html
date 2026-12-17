@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Админ-панель</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header>
+    <nav>
+      <div class="nav-links">
+        <a href="/index.html">← На сайт</a>
+      </div>
+      <span style="color: var(--accent);">Панель управления</span>
+    </nav>
+  </header>
+
+  <main>
+    <h1>Редактирование страниц</h1>
+    <div class="form-group">
+      <label for="pageSelect">Выберите страницу</label>
+      <select id="pageSelect">
+        <option value="index">Главная (О себе)</option>
+        <option value="hobby-1">Увлечение 1</option>
+        <option value="hobby-2">Увлечение 2</option>
+        <option value="hobby-3">Увлечение 3</option>
+        <option value="hobby-4">Увлечение 4</option>
+        <option value="work-1">Работа 1</option>
+        <option value="work-2">Работа 2</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label for="adminKey">Пароль администратора (ADMIN_KEY)</label>
+      <input type="password" id="adminKey" placeholder="Введите пароль из настроек Cloudflare">
+    </div>
+
+    <form id="editForm">
+      <div class="form-group">
+        <label for="title">Заголовок</label>
+        <input type="text" id="title" required>
+      </div>
+      <div class="form-group">
+        <label for="subtitle">Подзаголовок</label>
+        <input type="text" id="subtitle">
+      </div>
+      <div class="form-group">
+        <label for="content">Основной текст</label>
+        <textarea id="content" rows="6"></textarea>
+      </div>
+      <div class="form-group">
+        <label for="imageFile">Загрузить новое фото</label>
+        <input type="file" id="imageFile" accept="image/*">
+        <input type="hidden" id="imageUrl">
+        <p id="currentImageText" class="subtitle" style="font-size: 0.9rem; margin-top: 0.5rem;"></p>
+      </div>
+      <button type="submit">Сохранить изменения</button>
+      <span id="statusMsg" style="margin-left: 1rem;"></span>
+    </form>
+  </main>
+
+  <script src="/js/admin.js"></script>
+</body>
+</html>
